@@ -1,3 +1,7 @@
+"use client";
+
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+
 export default function BusinessPerformance() {
   const performanceData = [
     { month: "T7", revenue: 950, profit: 180 },
@@ -7,8 +11,6 @@ export default function BusinessPerformance() {
     { month: "T11", revenue: 1150, profit: 225 },
   ];
 
-  const maxValue = Math.max(...performanceData.map((d) => Math.max(d.revenue, d.profit))) * 1.1;
-
   return (
     <div className="bg-white border border-gray-100 rounded-xl p-3.5 shadow-sm">
       <div className="flex justify-between items-center mb-2.5">
@@ -17,23 +19,24 @@ export default function BusinessPerformance() {
           <div className="text-xs text-slate-400">Doanh thu và lợi nhuận 5 tháng gần đây</div>
         </div>
       </div>
-      <div className="flex items-end justify-between gap-2 h-48 mt-4">
-        {performanceData.map((data, index) => (
-          <div key={index} className="flex-1 flex flex-col items-center gap-1">
-            <div className="flex flex-col items-center gap-1 w-full">
-              <div
-                className="w-full bg-blue-100 rounded-t"
-                style={{ height: `${(data.revenue / maxValue) * 100}%`, minHeight: "4px" }}
-              />
-              <div
-                className="w-full bg-green-500 rounded-t"
-                style={{ height: `${(data.profit / maxValue) * 100}%`, minHeight: "4px" }}
-              />
-            </div>
-            <div className="text-[10px] text-slate-400 mt-1">{data.month}</div>
-            <div className="text-[10px] font-medium text-slate-600">{data.revenue}M</div>
-          </div>
-        ))}
+      <div className="h-48 mt-4">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={performanceData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
+            <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#64748b" }} />
+            <YAxis tick={{ fontSize: 10, fill: "#64748b" }} />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "white",
+                border: "1px solid #e2e8f0",
+                borderRadius: "6px",
+                fontSize: "11px",
+              }}
+            />
+            <Bar dataKey="revenue" fill="#dbeafe" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="profit" fill="#22c55e" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
       </div>
       <div className="flex gap-4 mt-3 pt-3 border-t border-gray-100">
         <div className="flex items-center gap-1.5">
