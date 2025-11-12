@@ -1,0 +1,41 @@
+---
+alwaysApply: true
+---
+
+# Quy tắc tổ chức components cho tất cả các page
+
+Khi tạo hoặc làm việc với bất kỳ page nào trong dự án:
+
+1. **Bắt buộc tách thành các component con**: Page chính (file `page.tsx`) chỉ nên chứa logic routing và state management cơ bản, tất cả UI components phải được tách ra thành các component riêng biệt.
+
+2. **Vị trí components**: Tất cả các component con của một page phải được đặt trong folder tương ứng với tên route của page đó:
+   ```
+   src/components/pages/{tên-route-của-page}/
+   ```
+   
+   Ví dụ:
+   - Page tại `src/app/dashboard/thu-nhap-chi-tieu/page.tsx` → components tại `src/components/pages/thu-nhap-chi-tieu/`
+   - Page tại `src/app/dashboard/tong-quan-tai-chinh/page.tsx` → components tại `src/components/pages/tong-quan-tai-chinh/`
+
+3. **Cấu trúc folder**: Tự động tạo folder `src/components/pages/{tên-route}/` nếu chưa tồn tại và đặt tất cả components con vào đó.
+
+4. **Import path**: Sử dụng alias `@/components/pages/{tên-route}/` để import các components.
+
+**Ví dụ cấu trúc:**
+```
+src/
+  app/
+    dashboard/
+      thu-nhap-chi-tieu/
+        page.tsx  (chỉ chứa logic chính, import từ components/pages/thu-nhap-chi-tieu)
+      tong-quan-tai-chinh/
+        page.tsx  (chỉ chứa logic chính, import từ components/pages/tong-quan-tai-chinh)
+  components/
+    pages/
+      thu-nhap-chi-tieu/
+        Component1.tsx
+        Component2.tsx
+      tong-quan-tai-chinh/
+        Component1.tsx
+        Component2.tsx
+```

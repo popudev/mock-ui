@@ -1,0 +1,13 @@
+---
+alwaysApply: true
+---
+
+# Quy tắc khi hoàn thành code generation
+
+Khi đã hoàn thành việc generate code:
+
+1. **KHÔNG** chạy build hoặc test commands
+2. **KHÔNG** tổng kết chi tiết những gì đã làm
+3. Chỉ cần thông báo ngắn gọn: "Đã xong, vui lòng kiểm tra"
+
+Sau khi hoàn thành task, chỉ cần nói "Đã xong, vui lòng kiểm tra" thay vì liệt kê các thay đổi hoặc chạy các lệnh build/test.
