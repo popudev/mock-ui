@@ -2,6 +2,15 @@
 
 import { usePathname } from "next/navigation";
 
+const assetTypeNames: Record<string, string> = {
+  "co-phieu": "Cổ phiếu",
+  "trai-phieu": "Trái Phiếu",
+  "phai-sinh": "Phái Sinh",
+  "chung-chi-quy-etf": "Chứng chỉ quỹ ETP",
+  "tai-san-so": "Tài sản số",
+  vang: "Vàng",
+};
+
 const pageTitles: Record<string, { title: string; subtitle: string }> = {
   "/dashboard": {
     title: "Dashboard quản lý gia sản",
@@ -43,7 +52,20 @@ const pageTitles: Record<string, { title: string; subtitle: string }> = {
 
 export default function Topbar() {
   const pathname = usePathname();
-  const pageInfo = pageTitles[pathname] || pageTitles["/dashboard"];
+
+  // Xử lý route động cho trang chi tiết tài sản
+  let pageInfo = pageTitles[pathname];
+
+  if (!pageInfo && pathname.startsWith("/dashboard/tai-san-tai-chinh/")) {
+    const assetType = pathname.split("/").pop() || "";
+    const assetName = assetTypeNames[assetType] || "Tài sản";
+    pageInfo = {
+      title: assetName,
+      subtitle: `Chi tiết ${assetName.toLowerCase()}`,
+    };
+  }
+
+  pageInfo = pageInfo || pageTitles["/dashboard"];
 
   return (
     <div className="h-[60px] border-b border-gray-100 flex items-center justify-between px-5 bg-white sticky top-0 z-10">
@@ -54,9 +76,7 @@ export default function Topbar() {
       <div className="flex items-center gap-2.5">
         <div className="flex flex-col items-end">
           <span className="text-xs font-medium">Nguyễn Văn An</span>
-          <span className="text-[10px] text-gray-400 font-mono">
-            0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb
-          </span>
+          <span className="text-[10px] text-gray-400 font-mono">0x742d35...5f0bEb</span>
         </div>
         <div className="w-7 h-7 rounded-full bg-gradient-to-br from-indigo-500 to-blue-500"></div>
       </div>

@@ -1,44 +1,53 @@
 "use client";
 
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { useRouter } from "next/navigation";
 
 export default function FinancialAssetStructure() {
+  const router = useRouter();
+
   const assetStructure = [
     {
       name: "Cổ phiếu",
       value: 38.5,
       amount: "₫2,850,000,000",
       color: "#3b82f6",
+      slug: "co-phieu",
     },
     {
       name: "Trái Phiếu",
       value: 25.0,
       amount: "₫1,850,000,000",
       color: "#22c55e",
+      slug: "trai-phieu",
     },
     {
       name: "Phái Sinh",
       value: 12.8,
       amount: "₫950,000,000",
       color: "#a855f7",
+      slug: "phai-sinh",
     },
     {
       name: "Chứng chỉ quỹ ETP",
       value: 16.2,
       amount: "₫1,200,000,000",
       color: "#f97316",
+      slug: "chung-chi-quy-etf",
     },
     {
       name: "Tài sản số",
       value: 6.1,
       amount: "₫450,000,000",
       color: "#eab308",
+      slug: "tai-san-so",
     },
     {
       name: "Vàng",
       value: 1.4,
       amount: "₫100,000,000",
       color: "#f59e0b",
+      slug: "vang",
     },
   ];
 
@@ -90,7 +99,8 @@ export default function FinancialAssetStructure() {
           {assetStructure.map((asset, index) => (
             <div
               key={index}
-              className="flex items-center gap-2 justify-between bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5"
+              onClick={() => router.push(`/dashboard/tai-san-tai-chinh/${asset.slug}`)}
+              className="flex items-center gap-2 justify-between bg-gray-50 border border-gray-100 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-gray-100 hover:border-gray-200 transition-colors"
             >
               <div className="flex items-center gap-2 flex-1">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: asset.color }}></span>

@@ -15,11 +15,7 @@ import {
   TrendingUp,
   Building,
   BarChart3,
-  Lightbulb,
-  AlertTriangle,
-  Settings,
-  User,
-  Lock,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -119,7 +115,15 @@ export default function Sidebar() {
 
   return (
     <aside className="hidden lg:flex w-[250px] bg-white border-r border-gray-100 p-5 flex-col gap-4">
-      <div className="font-bold text-base tracking-wide flex items-center gap-2.5">Quản Lý Gia Sản</div>
+      {/* Logo */}
+      <Link href="/dashboard" className="flex items-center gap-3 mb-2 group">
+        <div className="flex flex-col">
+          <div className="font-bold text-base tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
+            Quản Lý Gia Sản
+          </div>
+          <div className="text-[10px] text-slate-400 font-medium tracking-wide">Wealth Manager</div>
+        </div>
+      </Link>
 
       {menuGroups.map((group, groupIndex) => {
         const GroupIcon = group.icon;
