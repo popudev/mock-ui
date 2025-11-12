@@ -48,6 +48,10 @@ const pageTitles: Record<string, { title: string; subtitle: string }> = {
     title: "Bất động sản",
     subtitle: "Quản lý các tài sản bất động sản",
   },
+  "/dashboard/nguon-du-lieu": {
+    title: "Nguồn dữ liệu",
+    subtitle: "Quản lý và cấu hình các nguồn dữ liệu",
+  },
 };
 
 export default function Topbar() {

@@ -16,6 +16,7 @@ import {
   Building,
   BarChart3,
   Wallet,
+  Database,
   type LucideIcon,
 } from "lucide-react";
 
@@ -98,6 +99,17 @@ const menuGroups: MenuGroup[] = [
         label: "Bất động sản",
         path: "/dashboard/bat-dong-san",
         icon: Building,
+      },
+    ],
+  },
+  {
+    title: "Cài đặt",
+    icon: Database,
+    items: [
+      {
+        label: "Nguồn dữ liệu",
+        path: "/dashboard/nguon-du-lieu",
+        icon: Database,
       },
     ],
   },
