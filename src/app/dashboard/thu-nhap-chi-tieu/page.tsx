@@ -3,6 +3,10 @@
 import { useState } from "react";
 import IncomeTab from "@/components/pages/thu-nhap-chi-tieu/IncomeTab";
 import ExpenseTab from "@/components/pages/thu-nhap-chi-tieu/ExpenseTab";
+import AIAnalysis from "@/components/pages/thu-nhap-chi-tieu/AIAnalysis";
+import AIRecommendations from "@/components/pages/thu-nhap-chi-tieu/AIRecommendations";
+import AIRiskAssessment from "@/components/pages/thu-nhap-chi-tieu/AIRiskAssessment";
+import AIGrowthPrediction from "@/components/pages/thu-nhap-chi-tieu/AIGrowthPrediction";
 
 export default function ThuNhapChiTieuPage() {
   // Component name matches route: /dashboard/thu-nhap-chi-tieu
@@ -36,6 +40,18 @@ export default function ThuNhapChiTieuPage() {
 
       {/* Tab Content */}
       {activeTab === "income" ? <IncomeTab /> : <ExpenseTab />}
+
+      {/* AI Analysis Section */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <AIAnalysis />
+        <AIRiskAssessment />
+      </div>
+
+      {/* AI Recommendations and Growth Prediction */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-5">
+        <AIRecommendations />
+        <AIGrowthPrediction />
+      </div>
     </div>
   );
 }
